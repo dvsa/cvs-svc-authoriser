@@ -28,29 +28,28 @@
   "author": "DVSA",
   "license": "ISC",
   "dependencies": {
-    "@dvsa/cvs-microservice-common": "^1.5.1",
+    "@dvsa/cvs-microservice-common": "^2.1.0",
     "jsonwebtoken": "^9.0.3"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
     "@types/aws-lambda": "^8.10.161",
-    "@types/bun": "1.3.11",
+    "@types/bun": "1.4.5",
     "@types/jest": "^29.5.12",
     "@types/jest-plugin-context": "2.9.7",
     "@types/jsonwebtoken": "^9.0.6",
     "@types/node": "^24.12.0",
-    "bun": "1.3.11",
-    "esbuild": "0.27.4",
+    "bun": "1.4.5",
+    "esbuild": "0.28.2",
     "husky": "^9.1.7",
     "jest": "^29.7.0",
     "jest-plugin-context": "2.9.0",
     "jest-sonar-reporter": "2.0.0",
-    "osls": "3.63.2",
+    "osls": "^4.10.0",
     "prettier": "3.8.1",
     "serverless-dotenv-plugin": "6.0.0",
     "serverless-offline": "^14.5.0",
-    "serverless-plugin-typescript": "^2.1.5",
     "ts-jest": "^29.2.5",
     "tslint": "6.1.3",
     "typescript": "6.0.2"
@@ -62,6 +61,10 @@
   },
   "overrides": {
     "serverless": "npm:osls",
-    "typescript": "$typescript"
+    "typescript": "$typescript",
+    "routing-controllers": {
+      "express": "^4.22.3",
+      "glob": "^14.0.7"
+    }
   }
 }
