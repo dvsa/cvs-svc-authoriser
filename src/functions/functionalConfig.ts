@@ -222,4 +222,36 @@ export const functionConfig: { [key: string]: NonEmptyArray<IApiAccess> } = {
     },
     ...coreFunctionalConfig,
   ],
+  // VTA practice mode only: read-only reference data, everything else is mocked in the app
+  PracticeMode: [
+    {
+      verbs: ["GET", "OPTIONS"],
+      path: "defects",
+    },
+    {
+      verbs: ["GET", "OPTIONS"],
+      path: "defects/*",
+    },
+    {
+      verbs: ["GET", "OPTIONS"],
+      path: "test-types",
+    },
+    {
+      verbs: ["GET", "OPTIONS"],
+      path: "test-types/*",
+    },
+    {
+      verbs: ["GET", "OPTIONS"],
+      path: "test-stations",
+    },
+    {
+      verbs: ["GET", "OPTIONS"],
+      path: "test-stations/*",
+    },
+    {
+      verbs: ["GET", "OPTIONS"],
+      path: "reference/*",
+    },
+    ...coreFunctionalConfig,
+  ],
 };
