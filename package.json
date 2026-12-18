@@ -50,7 +50,6 @@
     "prettier": "3.8.1",
     "serverless-dotenv-plugin": "6.0.0",
     "serverless-offline": "^14.5.0",
-    "serverless-plugin-typescript": "^2.1.5",
     "ts-jest": "^29.2.5",
     "tslint": "6.1.3",
     "typescript": "6.0.2"
@@ -62,6 +61,10 @@
   },
   "overrides": {
     "serverless": "npm:osls",
-    "typescript": "$typescript"
+    "typescript": "$typescript",
+    "routing-controllers": {
+      "express": "^4.22.3",
+      "glob": "^14.0.7"
+    }
   }
 }
