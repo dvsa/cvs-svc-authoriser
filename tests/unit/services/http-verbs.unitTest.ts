@@ -18,7 +18,8 @@ describe("Throw error", () => {
   it("should throw an error", () => {
     expect(() => {
       toHttpVerb("TEST");
-    }).toThrowError(Error);
+    }).toThrow(Error);
+
     expect(() => {
       toHttpVerb("TEST");
     }).toThrow("not a recognized HTTP verb: 'TEST'");

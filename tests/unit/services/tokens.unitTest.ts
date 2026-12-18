@@ -11,23 +11,23 @@ const DEFAULT_CLIENT_ID: string = "";
 
 describe("getValidJwt()", () => {
   it("should fail on blank authorization token", async () => {
-    await expect(getValidJwt("", {}, DEFAULT_TENANT_ID, DEFAULT_CLIENT_ID)).rejects.toThrowError(JWT_MESSAGE.NO_AUTH_HEADER);
+    await expect(getValidJwt("", {}, DEFAULT_TENANT_ID, DEFAULT_CLIENT_ID)).rejects.toThrow(JWT_MESSAGE.NO_AUTH_HEADER);
   });
 
   it("should fail on non-Bearer authorization token", async () => {
-    await expect(getValidJwt("not a Bearer", {}, DEFAULT_TENANT_ID, DEFAULT_CLIENT_ID)).rejects.toThrowError(JWT_MESSAGE.NO_BEARER_PREFIX);
+    await expect(getValidJwt("not a Bearer", {}, DEFAULT_TENANT_ID, DEFAULT_CLIENT_ID)).rejects.toThrow(JWT_MESSAGE.NO_BEARER_PREFIX);
   });
 
   it("should fail when Bearer prefix is present, but token value isn't", async () => {
-    await expect(getValidJwt("Bearer", {}, DEFAULT_TENANT_ID, DEFAULT_CLIENT_ID)).rejects.toThrowError(JWT_MESSAGE.BLANK_TOKEN);
+    await expect(getValidJwt("Bearer", {}, DEFAULT_TENANT_ID, DEFAULT_CLIENT_ID)).rejects.toThrow(JWT_MESSAGE.BLANK_TOKEN);
   });
 
   it("should fail when Bearer prefix is present, but token value is blank", async () => {
-    await expect(getValidJwt("Bearer      ", {}, DEFAULT_TENANT_ID, DEFAULT_CLIENT_ID)).rejects.toThrowError(JWT_MESSAGE.BLANK_TOKEN);
+    await expect(getValidJwt("Bearer      ", {}, DEFAULT_TENANT_ID, DEFAULT_CLIENT_ID)).rejects.toThrow(JWT_MESSAGE.BLANK_TOKEN);
   });
 
   it("should fail on invalid JWT token", async () => {
-    await expect(getValidJwt("Bearer invalidJwt", {}, DEFAULT_TENANT_ID, DEFAULT_CLIENT_ID)).rejects.toThrowError(JWT_MESSAGE.DECODE_FAILED);
+    await expect(getValidJwt("Bearer invalidJwt", {}, DEFAULT_TENANT_ID, DEFAULT_CLIENT_ID)).rejects.toThrow(JWT_MESSAGE.DECODE_FAILED);
   });
 
   it("should pass on valid JWT token without preferred_username or unique_name ", async () => {
