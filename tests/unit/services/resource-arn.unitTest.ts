@@ -36,7 +36,7 @@ describe("throw errors", () => {
   it("should throw and error with Arn is null or blank", () => {
     expect(() => {
       stringToArn("");
-    }).toThrowError(Error);
+    }).toThrow(Error);
     expect(() => {
       stringToArn("");
     }).toThrow("ARN is null or blank");
@@ -47,7 +47,7 @@ describe("throw errors", () => {
 
     expect(() => {
       stringToArn(arn);
-    }).toThrowError(Error);
+    }).toThrow(Error);
     expect(() => {
       stringToArn(arn);
     }).toThrow("ARN does not consist of six colon-delimited parts");
@@ -58,7 +58,7 @@ describe("throw errors", () => {
 
     expect(() => {
       stringToArn(arn);
-    }).toThrowError(Error);
+    }).toThrow(Error);
     expect(() => {
       stringToArn(arn);
     }).toThrow("ARN part 0 should be exact string 'arn'");
@@ -69,7 +69,7 @@ describe("throw errors", () => {
 
     expect(() => {
       stringToArn(arn);
-    }).toThrowError(Error);
+    }).toThrow(Error);
     expect(() => {
       stringToArn(arn);
     }).toThrow("ARN part 1 should be exact string 'aws'");
@@ -80,7 +80,7 @@ describe("throw errors", () => {
 
     expect(() => {
       stringToArn(arn);
-    }).toThrowError(Error);
+    }).toThrow(Error);
     expect(() => {
       stringToArn(arn);
     }).toThrow("ARN part 2 is not 'execute-api' - this is not an API Gateway ARN");
@@ -91,7 +91,7 @@ describe("throw errors", () => {
 
     expect(() => {
       stringToArn(arn);
-    }).toThrowError(Error);
+    }).toThrow(Error);
     expect(() => {
       stringToArn(arn);
     }).toThrow("ARN path should consist of at least three parts: /{apiId}/{stage}/{httpVerb}/");
