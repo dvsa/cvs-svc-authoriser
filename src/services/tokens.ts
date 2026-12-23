@@ -19,22 +19,17 @@ export const getValidJwt = async (authorizationToken: string, logEvent: ILogEven
     throw new Error(JWT_MESSAGE.DECODE_FAILED);
   }
 
-  let username;
   const payload = decoded.payload as CVSJWTPayload;
 
-  if (!payload) {
-    username = "No data available in token";
-  } else {
-    if (payload.preferred_username) {
-      username = payload.preferred_username;
-    } else {
-      username = payload.unique_name;
-    }
+  logEvent.email = payload?.preferred_username || payload?.unique_name;
+  logEvent.roles = payload?.roles;
+
+  // The signature check only rejects an expiry in the past, and accepts a token with no expiry
+  if (typeof payload?.exp !== "number") {
+    throw new Error(JWT_MESSAGE.NO_EXPIRY);
   }
 
-  logEvent.email = username;
-  logEvent.roles = (decoded.payload as JwtPayload).roles;
-  logEvent.tokenExpiry = new Date((payload.exp as number) * 1000).toISOString();
+  logEvent.tokenExpiry = new Date(payload.exp * 1000).toISOString();
 
   await checkSignature(authorizationToken, decoded, tenantId, clientId);
 

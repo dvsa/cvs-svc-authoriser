@@ -10,7 +10,13 @@ function toStatements(access: IApiAccess): Statement[] {
 }
 
 export function generatePolicy(jwt: Jwt, logEvent: ILogEvent): APIGatewayAuthorizerResult | undefined {
-  const statements = (jwt.payload as JwtPayload).roles
+  const roles = (jwt.payload as JwtPayload).roles;
+
+  if (!Array.isArray(roles)) {
+    return undefined;
+  }
+
+  const statements = roles
     .map((r: string) => functionConfig[r])
     .filter((i: IApiAccess[]) => i !== undefined)
     .map((i: IApiAccess[]) => i.map((ia) => toStatements(ia)).flat())

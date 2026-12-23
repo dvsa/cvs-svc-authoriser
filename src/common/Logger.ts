@@ -10,7 +10,7 @@ export const writeLogMessage = (event: APIGatewayTokenAuthorizerEvent, log: ILog
     console.log(log);
   } else {
     const logError: ILogError = {};
-    log.statusCode = HttpStatus.UNAUTHORIZED;
+    log.statusCode = error.name === "KeyFetchError" || error === JWT_MESSAGE.INVALID_ID_SETUP ? HttpStatus.INTERNAL_SERVER_ERROR : HttpStatus.UNAUTHORIZED;
 
     // If the DEBUG_MODE env var is set to true, log the token - only applicable when errors occur
     log.token = process.env.DEBUG_MODE === "true" ? event.authorizationToken : undefined;
