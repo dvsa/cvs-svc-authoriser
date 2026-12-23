@@ -9,4 +9,5 @@ export enum JWT_MESSAGE {
   NOT_BEFORE = "[JWT-ERROR-08]",
   ERROR = "[JWT-ERROR-09]",
   INVALID_ID_SETUP = "[JWT-ERROR-10] No tenant or client ID set",
+  NO_EXPIRY = "[JWT-ERROR-11] token has no expiry",
 }

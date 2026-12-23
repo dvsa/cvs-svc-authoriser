@@ -67,6 +67,12 @@ Policy documents (authorizer return values) use four environment variables:
 
 Currently, **none of these are explicitly set by Terraform**, so the default values are important.
 
+Signing keys are downloaded from Microsoft, kept for 24 hours, and downloaded again at most once a minute when a token has an unknown key ID. If the keys cannot be downloaded, the authoriser throws, so API Gateway returns a 500 and grants no access.
+
+| Environment variable   | Default | Purpose                                            |
+| ---------------------- | ------- | -------------------------------------------------- |
+| `KEY_FETCH_TIMEOUT_MS` | `1500`  | How long to wait for the signing keys to download. |
+
 In addition, all Terraform'd Lambda functions in DVSA share three environment variables:
 
 - `BRANCH`, currently set in `package.json` scripts. Doesn't make a difference when running locally.
